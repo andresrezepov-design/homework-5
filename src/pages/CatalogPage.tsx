@@ -13,12 +13,14 @@ interface CatalogPageProps {
 
 export default function CatalogPage({ products, status, favoriteIds, onToggleFavorite }: CatalogPageProps) {
   const [query, setQuery] = useState('')
-  const filtered = products.filter((product) => product.title.toLowerCase().includes(query.toLowerCase()))
+  const searchText = query.toLowerCase()
+  const filtered = products.filter((product) =>
+    product.title.toLowerCase().includes(searchText),
+  )
 
   return (
     <section className="space-y-5">
       <div className="rounded-2xl bg-slate-900 px-5 py-7 text-white sm:px-8 sm:py-9">
-        <p className="mb-2 text-sm font-medium text-teal-200">DummyJSON · ДЗ 5</p>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Каталог товаров</h1>
         <p className="mt-2 text-slate-300">Найдите нужный товар и добавьте его в избранное.</p>
       </div>

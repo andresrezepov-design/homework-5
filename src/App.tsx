@@ -21,9 +21,15 @@ export default function App() {
     async function loadProducts() {
       try {
         const response = await fetch(PRODUCTS_URL, { signal: controller.signal })
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`)
+        }
+
         const data: ProductsResponse = await response.json()
-        if (!Array.isArray(data.products)) throw new Error('Некорректный ответ API')
+        if (!Array.isArray(data.products)) {
+          throw new Error('Некорректный ответ API')
+        }
+
         if (!controller.signal.aborted) {
           setProducts(data.products)
           setStatus('success')
@@ -38,7 +44,19 @@ export default function App() {
   }, [])
 
   function toggleFavorite(id: number) {
-    setFavoriteIds((previous) => previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id])
+    setFavoriteIds((ids) => {
+      if (ids.includes(id)) {
+        return ids.filter((favoriteId) => favoriteId !== id)
+      }
+      return [...ids, id]
+    })
+  }
+
+  const pageProps = {
+    products,
+    status,
+    favoriteIds,
+    onToggleFavorite: toggleFavorite,
   }
 
   return (
@@ -46,13 +64,21 @@ export default function App() {
       <Navigation favoriteCount={favoriteIds.length} />
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         <Routes>
-          <Route path="/" element={<CatalogPage products={products} status={status} favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite} />} />
-          <Route path="/favorites" element={<FavoritesPage products={products} status={status} favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite} />} />
-          <Route path="/products/:id" element={<ProductPage products={products} status={status} favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite} />} />
+          <Route
+            path="/"
+            element={<CatalogPage {...pageProps} />}
+          />
+          <Route
+            path="/favorites"
+            element={<FavoritesPage {...pageProps} />}
+          />
+          <Route
+            path="/products/:id"
+            element={<ProductPage {...pageProps} />}
+          />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-      <footer className="mx-auto max-w-6xl px-4 pb-6 text-xs text-slate-500 sm:px-6">Учебный проект · React, TypeScript и Tailwind CSS</footer>
     </div>
   )
 }
