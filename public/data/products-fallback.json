@@ -1,0 +1,187 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Essence Mascara Lash Princess",
+      "category": "beauty",
+      "price": 9.99
+    },
+    {
+      "id": 2,
+      "title": "Eyeshadow Palette with Mirror",
+      "category": "beauty",
+      "price": 19.99
+    },
+    {
+      "id": 3,
+      "title": "Powder Canister",
+      "category": "beauty",
+      "price": 14.99
+    },
+    {
+      "id": 4,
+      "title": "Red Lipstick",
+      "category": "beauty",
+      "price": 12.99
+    },
+    {
+      "id": 5,
+      "title": "Red Nail Polish",
+      "category": "beauty",
+      "price": 8.99
+    },
+    {
+      "id": 6,
+      "title": "Calvin Klein CK One",
+      "category": "fragrances",
+      "price": 49.99
+    },
+    {
+      "id": 7,
+      "title": "Chanel Coco Noir Eau De",
+      "category": "fragrances",
+      "price": 129.99
+    },
+    {
+      "id": 8,
+      "title": "Dior J’adore",
+      "category": "fragrances",
+      "price": 89.99
+    },
+    {
+      "id": 9,
+      "title": "Dolce Shine Eau de",
+      "category": "fragrances",
+      "price": 69.99
+    },
+    {
+      "id": 10,
+      "title": "Perfume Sample",
+      "category": "fragrances",
+      "price": 29.99
+    },
+    {
+      "id": 11,
+      "title": "Wooden Chair",
+      "category": "furniture",
+      "price": 49.99
+    },
+    {
+      "id": 12,
+      "title": "Office Desk",
+      "category": "furniture",
+      "price": 159.99
+    },
+    {
+      "id": 13,
+      "title": "Bed Frame",
+      "category": "furniture",
+      "price": 399.99
+    },
+    {
+      "id": 14,
+      "title": "Sofa",
+      "category": "furniture",
+      "price": 699.99
+    },
+    {
+      "id": 15,
+      "title": "Table Lamp",
+      "category": "furniture",
+      "price": 24.99
+    },
+    {
+      "id": 16,
+      "title": "Apple",
+      "category": "groceries",
+      "price": 1.99
+    },
+    {
+      "id": 17,
+      "title": "Banana",
+      "category": "groceries",
+      "price": 0.99
+    },
+    {
+      "id": 18,
+      "title": "Bread",
+      "category": "groceries",
+      "price": 2.49
+    },
+    {
+      "id": 19,
+      "title": "Butter",
+      "category": "groceries",
+      "price": 3.49
+    },
+    {
+      "id": 20,
+      "title": "Carrot",
+      "category": "groceries",
+      "price": 1.29
+    },
+    {
+      "id": 21,
+      "title": "Chicken",
+      "category": "groceries",
+      "price": 7.99
+    },
+    {
+      "id": 22,
+      "title": "Cucumber",
+      "category": "groceries",
+      "price": 1.49
+    },
+    {
+      "id": 23,
+      "title": "Eggs",
+      "category": "groceries",
+      "price": 3.99
+    },
+    {
+      "id": 24,
+      "title": "Fish",
+      "category": "groceries",
+      "price": 12.99
+    },
+    {
+      "id": 25,
+      "title": "Green Pepper",
+      "category": "groceries",
+      "price": 2.99
+    },
+    {
+      "id": 26,
+      "title": "Honey",
+      "category": "groceries",
+      "price": 5.99
+    },
+    {
+      "id": 27,
+      "title": "Ice Cream",
+      "category": "groceries",
+      "price": 4.99
+    },
+    {
+      "id": 28,
+      "title": "Juice",
+      "category": "groceries",
+      "price": 2.49
+    },
+    {
+      "id": 29,
+      "title": "Milk",
+      "category": "groceries",
+      "price": 1.99
+    },
+    {
+      "id": 30,
+      "title": "Orange",
+      "category": "groceries",
+      "price": 1.49
+    }
+  ],
+  "total": 30,
+  "skip": 0,
+  "limit": 30
+}
