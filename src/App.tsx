@@ -22,60 +22,45 @@ export default function App() {
       try {
         const response = await fetch(PRODUCTS_URL, { signal: controller.signal })
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`)
+          throw new Error('HTTP ' + response.status)
         }
-
         const data: ProductsResponse = await response.json()
         if (!Array.isArray(data.products)) {
-          throw new Error('Некорректный ответ API')
+          throw new Error('Нет списка товаров')
         }
-
-        if (!controller.signal.aborted) {
-          setProducts(data.products)
-          setStatus('success')
-        }
+        if (controller.signal.aborted) return
+        setProducts(data.products)
+        setStatus('success')
       } catch {
-        if (!controller.signal.aborted) setStatus('error')
+        if (!controller.signal.aborted) {
+          setStatus('error')
+        }
       }
     }
 
-    void loadProducts()
+    loadProducts()
     return () => controller.abort()
   }, [])
 
   function toggleFavorite(id: number) {
     setFavoriteIds((ids) => {
       if (ids.includes(id)) {
-        return ids.filter((favoriteId) => favoriteId !== id)
+        return ids.filter((item) => item !== id)
       }
       return [...ids, id]
     })
   }
 
-  const pageProps = {
-    products,
-    status,
-    favoriteIds,
-    onToggleFavorite: toggleFavorite,
-  }
+  const pageProps = { products, status, favoriteIds, onToggleFavorite: toggleFavorite }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
+    <div className="min-h-screen bg-gray-100 text-gray-900">
       <Navigation favoriteCount={favoriteIds.length} />
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-5xl px-4 py-6">
         <Routes>
-          <Route
-            path="/"
-            element={<CatalogPage {...pageProps} />}
-          />
-          <Route
-            path="/favorites"
-            element={<FavoritesPage {...pageProps} />}
-          />
-          <Route
-            path="/products/:id"
-            element={<ProductPage {...pageProps} />}
-          />
+          <Route path="/" element={<CatalogPage {...pageProps} />} />
+          <Route path="/favorites" element={<FavoritesPage {...pageProps} />} />
+          <Route path="/products/:id" element={<ProductPage {...pageProps} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

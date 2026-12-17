@@ -13,29 +13,24 @@ interface CatalogPageProps {
 
 export default function CatalogPage({ products, status, favoriteIds, onToggleFavorite }: CatalogPageProps) {
   const [query, setQuery] = useState('')
-  const searchText = query.toLowerCase()
   const filtered = products.filter((product) =>
-    product.title.toLowerCase().includes(searchText),
+    product.title.toLowerCase().includes(query.toLowerCase())
   )
 
   return (
-    <section className="space-y-5">
-      <div className="rounded-2xl bg-slate-900 px-5 py-7 text-white sm:px-8 sm:py-9">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Каталог товаров</h1>
-        <p className="mt-2 text-slate-300">Найдите нужный товар и добавьте его в избранное.</p>
-      </div>
+    <section>
+      <h1 className="mb-5 text-2xl font-bold">Каталог товаров</h1>
       <SearchForm onSearch={setQuery} onReset={() => setQuery('')} disabled={status !== 'success'} />
       <RequestState status={status} />
       {status === 'success' && (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-slate-900">{query ? 'Результаты поиска' : 'Все товары'}</h2>
-            <p className="text-sm text-slate-600" role="status">Найдено: {filtered.length} из {products.length}</p>
-          </div>
           {filtered.length === 0 ? (
-            <p className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">Ничего не найдено</p>
+            <p>Ничего не найдено</p>
           ) : (
-            <ProductList products={filtered} favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} />
+            <>
+              <p className="mb-3 text-sm text-gray-600">Товаров: {filtered.length}</p>
+              <ProductList products={filtered} favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite} />
+            </>
           )}
         </>
       )}
